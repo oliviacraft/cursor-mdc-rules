@@ -1,0 +1,28 @@
+---
+description: TypeScript strict-mode production rules
+globs: ["**/*.ts", "**/*.tsx", "!**/*.test.ts", "!**/*.spec.ts"]
+alwaysApply: true
+---
+
+# TypeScript Rules
+
+## 1. Strict mode
+`tsconfig.json` must include `"strict": true`. Never disable individual strict checks.
+
+## 2. No any
+Replace `any` with `unknown` + type guards, or `as Type` only at I/O boundaries.
+
+## 3. Explicit return types
+Every exported function needs an explicit return type. Always annotate `Promise<T>` on async functions.
+
+## 4. Discriminated unions for state
+`{ status: "loading" } | { status: "success"; data: T } | { status: "error"; error: E }` — not `{ data?: T; loading: boolean; error?: E }`.
+
+## 5. Readonly
+Mark immutable data with `Readonly<T>` or `readonly T[]`. Use `as const` for config objects.
+
+## 6. Typed env vars
+Validate all env vars at startup with zod. Never access `process.env.FOO` in business logic.
+
+## 7. No enum
+Use `const` object + `typeof` union instead of TypeScript enum.
