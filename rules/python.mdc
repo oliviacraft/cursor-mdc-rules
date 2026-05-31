@@ -1,0 +1,28 @@
+---
+description: Python production rules for backend and scripting
+globs: ["**/*.py", "!**/migrations/**", "!**/__pycache__/**"]
+alwaysApply: true
+---
+
+# Python Rules
+
+## 1. Type hints
+Every function signature must include type hints. Use `T | None` (Python 3.10+) instead of `Optional[T]`.
+
+## 2. No bare except
+Never use `except:` or `except Exception:` without re-raising or logging with full traceback.
+
+## 3. Pydantic for data structures
+Use Pydantic `BaseModel` for any data crossing an API boundary. Use `@dataclass` for internal structures.
+
+## 4. Dependency injection
+Pass dependencies as function parameters. Never read from global variables in business logic.
+
+## 5. pathlib over os.path
+Always use `pathlib.Path`. Use `/` operator for joining: `base_dir / "subdir" / "file.txt"`.
+
+## 6. Async consistency
+Never `time.sleep()` in async context. Use `asyncio.sleep()`. Never blocking I/O in `async def` without `run_in_executor`.
+
+## 7. Env validation
+Validate all env vars at startup. Never `os.environ.get("FOO")` with a silent default in business logic.
