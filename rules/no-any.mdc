@@ -1,0 +1,13 @@
+---
+description: Enforce no-any TypeScript rule — applied to all TS files
+globs: ["**/*.ts", "**/*.tsx"]
+alwaysApply: true
+---
+
+# No Any
+
+- Never use `any`. Use `unknown` for genuinely unknown input, then narrow with type guards.
+- After `JSON.parse()`, cast to `unknown` first, then validate before use.
+- `Record<string, any>` → `Record<string, unknown>` or a typed value.
+- `any[]` → `unknown[]` or a specific union.
+- The only permitted exception: test mocks where the type is irrelevant to the test assertion.
