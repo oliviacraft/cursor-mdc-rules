@@ -1,0 +1,28 @@
+---
+description: Go production rules — idiomatic, error-safe Go
+globs: ["**/*.go", "!**/*_test.go"]
+alwaysApply: true
+---
+
+# Go Rules
+
+## 1. Handle every error
+Never ignore a returned `error` with `_`. Return or handle every error explicitly.
+
+## 2. Wrap errors with context
+`return fmt.Errorf("functionName: %w", err)`. Use `errors.Is`/`errors.As` for unwrapping.
+
+## 3. Interfaces at the consumer
+Define interfaces in the package that uses them, not the package that implements them. Keep interfaces to 1-2 methods.
+
+## 4. Context propagation
+Every I/O function takes `ctx context.Context` as first parameter. Never store context in a struct.
+
+## 5. No naked goroutines
+Every goroutine has a clear owner and shutdown path. Use `errgroup` for coordinated groups.
+
+## 6. Named struct fields
+Never use positional struct initialization: `MyStruct{val1, val2}`. Always name fields.
+
+## 7. Table-driven tests
+`tests := []struct{ name, input, expected }` + `for _, tt := range tests { t.Run(tt.name, ...) }`.
