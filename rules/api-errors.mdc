@@ -1,0 +1,14 @@
+---
+description: API error handling patterns
+globs: ["**/api/**/*.ts", "**/routes/**/*.ts", "**/*.controller.ts", "**/handlers/**/*.ts"]
+alwaysApply: false
+---
+
+# API Error Handling Rules
+
+- Never return raw Error objects in API responses. Map to `{ error: string, code: string }`.
+- HTTP status codes must be intentional: 400 (client), 401 (auth), 403 (authz), 404 (not found), 422 (validation), 500 (server).
+- Log all unexpected exceptions with context: request ID, user ID if available.
+- Validation errors (400/422) must name the specific field and constraint that failed.
+- Never expose stack traces or internal messages to API consumers.
+- Use Result<T, E> or explicit error returns in service layer — don't throw.
