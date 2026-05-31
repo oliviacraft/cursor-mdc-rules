@@ -1,0 +1,28 @@
+---
+description: React and Next.js App Router production rules
+globs: ["**/*.tsx", "**/*.jsx", "src/**/*.ts"]
+alwaysApply: true
+---
+
+# React + Next.js Rules
+
+## 1. Server vs Client boundary
+Default to Server Components. Add `"use client"` only when you need hooks, browser APIs, or event handlers.
+
+## 2. Data fetching
+Fetch data in Server Components or `page.tsx`. Never fetch in `useEffect`. Use `fetch()` with `{ next: { revalidate: N } }` for ISR.
+
+## 3. State management
+`useState`/`useReducer` for local UI state only. Use server actions for mutations — not client-side fetch calls to API routes.
+
+## 4. Component structure
+One component per file. File name = component name (PascalCase). No default exports for components.
+
+## 5. TypeScript props
+Define an explicit `interface Props` or `type Props` for every component. Never use `any` as a prop type.
+
+## 6. Error and loading states
+Every route segment with async data needs a sibling `loading.tsx` and `error.tsx`.
+
+## 7. Images and fonts
+Use `next/image` instead of `<img>`. Use `next/font` instead of Google Fonts link tags.
